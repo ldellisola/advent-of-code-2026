@@ -1,0 +1,24 @@
+{
+  "name": "AoC - Haskell",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "remoteEnv": {
+    "PATH": "/home/vscode/.ghcup/bin:/home/vscode/.cabal/bin:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "haskell.haskell",
+        "justusadam.language-haskell"
+      ],
+      "settings": {
+        // Use the HLS baked into the image instead of letting the extension download one
+        "haskell.manageHLS": "PATH",
+        "haskell.formattingProvider": "ormolu"
+      }
+    }
+  },
+  "postCreateCommand": "ghc --version && cabal --version && haskell-language-server-wrapper --version"
+}

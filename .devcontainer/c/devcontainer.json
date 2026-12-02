@@ -1,0 +1,22 @@
+{
+  "name": "AoC - C",
+  // Debian image with gcc, gdb, make, cmake, valgrind preinstalled
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-bookworm",
+  "remoteUser": "vscode",
+  // gdb needs ptrace to attach/debug inside a container
+  "capAdd": ["SYS_PTRACE"],
+  "securityOpt": ["seccomp=unconfined"],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-extension-pack"
+      ],
+      "settings": {
+        "C_Cpp.default.cStandard": "c17",
+        "C_Cpp.default.compilerPath": "/usr/bin/gcc"
+      }
+    }
+  },
+  "postCreateCommand": "gcc --version && gdb --version | head -1"
+}

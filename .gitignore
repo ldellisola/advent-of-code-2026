@@ -487,3 +487,17 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Advent of Code: C / Haskell build outputs (dev containers)
+*.out
+*.o
+*.hi
+*.dyn_o
+*.dyn_hi
+dist-newstyle/
+
+# Rust / Cargo
+# (Cargo.lock is kept: these are binaries, so the lockfile should be committed)
+target/
+**/*.rs.bk
+rust-project.json
