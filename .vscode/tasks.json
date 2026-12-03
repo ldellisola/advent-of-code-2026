@@ -2,20 +2,11 @@
     "version": "2.0.0",
     "tasks": [
         {
+            // Compiles the open file plus every other .c file in its folder that has no main()
+            // (helpers like parseUtils.c), so Part1.c and Part2.c can share code without clashing.
             "label": "C: build current file",
             "type": "shell",
-            "command": "gcc",
-            "args": [
-                "-g",
-                "-O0",
-                "-std=c17",
-                "-Wall",
-                "-Wextra",
-                "${file}",
-                "-o",
-                "${fileDirname}/${fileBasenameNoExtension}.out",
-                "-lm"
-            ],
+            "command": "gcc -g -O0 -std=c17 -Wall -Wextra \"${file}\" $(grep -L -E '\\bmain[[:space:]]*\\(' *.c | grep -vxF \"${fileBasename}\") -o \"${fileDirname}/${fileBasenameNoExtension}.out\" -lm",
             "options": {
                 "cwd": "${fileDirname}"
             },

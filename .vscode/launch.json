@@ -1,6 +1,7 @@
 {
   "version": "0.2.0",
   "configurations": [
+    
     {
       // Open a .c file and press F5: compiles it with -g and starts gdb.
       // cwd is the file's folder, so fopen("input.txt") works.

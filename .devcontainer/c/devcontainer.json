@@ -1,7 +1,8 @@
 {
   "name": "AoC - C",
-  // Debian image with gcc, gdb, make, cmake, valgrind preinstalled
-  "image": "mcr.microsoft.com/devcontainers/cpp:1-bookworm",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "remoteUser": "vscode",
   // gdb needs ptrace to attach/debug inside a container
   "capAdd": ["SYS_PTRACE"],
@@ -9,14 +10,17 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "ms-vscode.cpptools",
-        "ms-vscode.cpptools-extension-pack"
+        // Language server: completion, diagnostics, navigation
+        "llvm-vs-code-extensions.vscode-clangd",
+        // Only used for the gdb debugger (its IntelliSense is disabled below)
+        "ms-vscode.cpptools"
       ],
       "settings": {
-        "C_Cpp.default.cStandard": "c17",
-        "C_Cpp.default.compilerPath": "/usr/bin/gcc"
+        "C_Cpp.intelliSenseEngine": "disabled",
+        "clangd.path": "/usr/bin/clangd",
+        "clangd.arguments": ["--header-insertion=never"]
       }
     }
   },
-  "postCreateCommand": "gcc --version && gdb --version | head -1"
+  "postCreateCommand": "gcc --version && gdb --version | head -1 && clangd --version | head -1"
 }

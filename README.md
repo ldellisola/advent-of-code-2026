@@ -7,7 +7,7 @@ and the VS Code **Dev Containers** extension.
 
 1. Open the repo in VS Code → Command Palette → **Dev Containers: Reopen in Container**.
 2. Pick a config:
-   - **AoC - C**: gcc, gdb, make, cmake, valgrind + the C/C++ extension.
+   - **AoC - C**: gcc, gdb, make, cmake, valgrind, clangd (language server; flags in `compile_flags.txt`).
    - **AoC - Haskell**: GHC, cabal, Haskell Language Server (via ghcup) + the Haskell extension.
      `split` and `containers` are preinstalled so `runghc` scripts can import them.
      For other packages run `cabal update` once, then `cabal install --lib <pkg>`.
