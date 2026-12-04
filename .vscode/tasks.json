@@ -21,7 +21,7 @@
         {
             "label": "C: run current file",
             "type": "shell",
-            "command": "./${fileBasenameNoExtension}.out",
+            "command": "./${fileBasenameNoExtension}.out \"${fileDirname}/../input.txt\"",
             "options": {
                 "cwd": "${fileDirname}"
             },
@@ -38,7 +38,7 @@
         {
             "label": "Day 04: run Part 1",
             "type": "shell",
-            "command": "./Part1.out",
+            "command": "./Part1.out \"${workspaceFolder}/day04/input.txt\"",
             "options": { "cwd": "${workspaceFolder}/day04/c" },
             "dependsOn": "Day 04: build Part 1",
             "problemMatcher": []
@@ -53,7 +53,7 @@
         {
             "label": "Day 04: run Part 2",
             "type": "shell",
-            "command": "./Part2.out",
+            "command": "./Part2.out \"${workspaceFolder}/day04/input.txt\"",
             "options": { "cwd": "${workspaceFolder}/day04/c" },
             "dependsOn": "Day 04: build Part 2",
             "problemMatcher": []

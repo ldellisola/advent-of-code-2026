@@ -4,6 +4,7 @@
 ## Get latest from `dotnet new gitignore`
 
 **/**/input.txt
+!dayXX/input.txt
 
 # dotenv files
 .env

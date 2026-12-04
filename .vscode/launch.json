@@ -3,12 +3,12 @@
   "configurations": [    
     {
       // Open a .c file and press F5: compiles it with -g and starts gdb.
-      // cwd is the file's folder, so fopen("input.txt") works.
+      // argv[1] is the day's input file (<dayNN>/input.txt); cwd is the file's folder.
       "name": "C: debug current file",
       "type": "cppdbg",
       "request": "launch",
       "program": "${fileDirname}/${fileBasenameNoExtension}.out",
-      "args": [],
+      "args": ["${fileDirname}/../input.txt"],
       "cwd": "${fileDirname}",
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb",
@@ -24,7 +24,7 @@
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/day04/c/Part1.out",
-      "args": [],
+      "args": ["${workspaceFolder}/day04/input.txt"],
       "cwd": "${workspaceFolder}/day04/c",
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb",
@@ -40,7 +40,7 @@
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/day04/c/Part2.out",
-      "args": [],
+      "args": ["${workspaceFolder}/day04/input.txt"],
       "cwd": "${workspaceFolder}/day04/c",
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb",
