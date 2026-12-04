@@ -17,7 +17,7 @@ int main() {
   int w, h;
   char **map = parseInput("../input.txt", &w, &h);
 
-  printInput(map, w, h);
+  // printInput(map, w, h);
 
   int squares = countAllSquares(map, w, h);
 
@@ -43,6 +43,7 @@ int countAllSquares(char **map, int w, int h) {
     }
   }
 
+
   // count the squares
   struct Position combination[4];
   return recursiveCall(0, trees, i, &combination, 0);
@@ -55,8 +56,7 @@ int distance(struct Position *a, struct Position *b) {
          abs(a->y - b->y) * abs(a->y - b->y);
 }
 
-int isSquare(struct Position *a, struct Position *b, struct Position *c,
-             struct Position *d) {
+int isSquare(struct Position *a, struct Position *b, struct Position *c, struct Position *d) {
 
   int ab = distance(a, b);
   int ad = distance(a, d);
@@ -137,8 +137,7 @@ int possibleSquare(struct Position *a, struct Position *b, struct Position *c) {
 }
 
 
-int recursiveCall(int i, struct Position *trees, int n,
-                  struct Position *combination[4], int combinationN) {
+int recursiveCall(int i, struct Position *trees, int n, struct Position *combination[4], int combinationN) {
 
   //printf("i: %d. cn: %d\n", i,combinationN);
 

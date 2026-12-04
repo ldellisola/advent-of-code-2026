@@ -1,7 +1,6 @@
 {
   "version": "0.2.0",
-  "configurations": [
-    
+  "configurations": [    
     {
       // Open a .c file and press F5: compiles it with -g and starts gdb.
       // cwd is the file's folder, so fopen("input.txt") works.
@@ -14,6 +13,38 @@
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb",
       "preLaunchTask": "C: build current file",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "setupCommands": [
+        { "description": "Pretty printing", "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ]
+    },
+    {
+      "name": "Day 04: Part 1",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/day04/c/Part1.out",
+      "args": [],
+      "cwd": "${workspaceFolder}/day04/c",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "Day 04: build Part 1",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "setupCommands": [
+        { "description": "Pretty printing", "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ]
+    },
+    {
+      "name": "Day 04: Part 2",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/day04/c/Part2.out",
+      "args": [],
+      "cwd": "${workspaceFolder}/day04/c",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "Day 04: build Part 2",
       "stopAtEntry": false,
       "externalConsole": false,
       "setupCommands": [
