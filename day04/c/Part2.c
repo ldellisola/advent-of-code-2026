@@ -18,24 +18,6 @@ int IndexOf(const char *string, char ch, int n, int start) {
   return -1;
 }
 
-int count(const char *string, char ch, int n) {
-  int number = 0;
-  for (int i = 0; string[i] != 0 && i < n; i++) {
-    if (string[i] == ch)
-      number++;
-  }
-
-  return number;
-}
-
-bool contains(const char *string, char ch, int n) {
-  for (int i = 0; string[i] != 0 && i < n; i++) {
-    if (string[i] == ch)
-      return true;
-  }
-
-  return false;
-}
 
 int main(void) {
   struct ProgramInput *input = parseInput("../input.txt");
@@ -61,8 +43,9 @@ int main(void) {
 
   printf("\n\n\n %d \n\n\n", count);
 
+  free(superInput);
   freeInput(input);
-  return count;
+  return 0;
 }
 
 int getShortestPatternLength(const char *str) {

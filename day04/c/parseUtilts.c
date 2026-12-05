@@ -1,6 +1,6 @@
 #include "parseUtils.h"
-#include <malloc.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 // Parses the file, returns the map, heigth and witdh
@@ -18,6 +18,7 @@ struct ProgramInput *parseInput(const char *filename) {
     int length = strlen(buffer);
     result[i] = malloc(sizeof(char) * length);
     memcpy(result[i], buffer, length-1);
+    result[i][length-1] = 0;
     i++;
     memset(buffer, 0, sizeof(buffer));
   }
@@ -29,7 +30,7 @@ struct ProgramInput *parseInput(const char *filename) {
     if (j < i) {
       input->patterns[j] = result[j];
     } else {
-      free(result[i]);
+      free(result[j]);
     }
   }
 
@@ -40,6 +41,8 @@ void freeInput(struct ProgramInput *input) {
   for (int j = 0; j < input->patternCount; j++) {
     free((void *) input->patterns[j]);
   }
+
+  free(input->patterns);
 
   free(input);
 }
