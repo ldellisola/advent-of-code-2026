@@ -50,6 +50,38 @@
       "setupCommands": [
         { "description": "Pretty printing", "text": "-enable-pretty-printing", "ignoreFailures": true }
       ]
+    },
+    {
+      "name": "Day 05: Part 1",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/day05/c/Part1.out",
+      "args": ["${workspaceFolder}/day05/input.txt"],
+      "cwd": "${workspaceFolder}/day05/c",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "Day 05: build Part 1",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "setupCommands": [
+        { "description": "Pretty printing", "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ]
+    },
+    {
+      "name": "Day 05: Part 2",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/day05/c/Part2.out",
+      "args": ["${workspaceFolder}/day05/input.txt"],
+      "cwd": "${workspaceFolder}/day05/c",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "Day 05: build Part 2",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "setupCommands": [
+        { "description": "Pretty printing", "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ]
     }
   ]
 }

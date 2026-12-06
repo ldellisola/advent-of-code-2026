@@ -59,6 +59,36 @@
             "problemMatcher": []
         },
         {
+            "label": "Day 05: build Part 1",
+            "type": "shell",
+            "command": "gcc -g -O0 -std=c17 -Wall -Wextra Part1.c $(grep -L -E '\\bmain[[:space:]]*\\(' *.c | grep -vxF Part1.c) -o Part1.out -lm",
+            "options": { "cwd": "${workspaceFolder}/day05/c" },
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}/day05/c"] }
+        },
+        {
+            "label": "Day 05: run Part 1",
+            "type": "shell",
+            "command": "./Part1.out \"${workspaceFolder}/day05/input.txt\"",
+            "options": { "cwd": "${workspaceFolder}/day05/c" },
+            "dependsOn": "Day 05: build Part 1",
+            "problemMatcher": []
+        },
+        {
+            "label": "Day 05: build Part 2",
+            "type": "shell",
+            "command": "gcc -g -O0 -std=c17 -Wall -Wextra Part2.c $(grep -L -E '\\bmain[[:space:]]*\\(' *.c | grep -vxF Part2.c) -o Part2.out -lm",
+            "options": { "cwd": "${workspaceFolder}/day05/c" },
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}/day05/c"] }
+        },
+        {
+            "label": "Day 05: run Part 2",
+            "type": "shell",
+            "command": "./Part2.out \"${workspaceFolder}/day05/input.txt\"",
+            "options": { "cwd": "${workspaceFolder}/day05/c" },
+            "dependsOn": "Day 05: build Part 2",
+            "problemMatcher": []
+        },
+        {
             "label": "Haskell: run current file",
             "type": "shell",
             "command": "runghc",
